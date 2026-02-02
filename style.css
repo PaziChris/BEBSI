@@ -1,0 +1,121 @@
+:root{
+  --bg1:#3b0a0f;         /* dunkles rot */
+  --bg2:#7a0f1a;         /* valentines rot */
+  --card:#ffffffea;
+  --text:#141414;
+
+  --yes:#d90429;         /* kräftiges rot */
+  --yes2:#ef233c;        /* hover/akzent */
+  --no:#f1f1f5;
+}
+
+*{ box-sizing:border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background: radial-gradient(circle at 30% 20%, var(--bg2), var(--bg1));
+  color:var(--text);
+}
+
+.wrap{ padding:24px; width:min(720px, 92vw); }
+
+.card{
+  background:var(--card);
+  border:1px solid #ffffffaa;
+  border-radius:24px;
+  padding:28px 22px;
+  box-shadow: 0 18px 60px #00000045;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.emoji{ font-size:46px; margin-bottom:10px; }
+h1{ margin:10px 0 8px; font-size: clamp(22px, 4vw, 34px); }
+.hint{ margin:0 0 18px; opacity:.75; }
+
+.buttons{
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  padding:14px 0 8px;
+  min-height:96px;
+}
+
+.btn{
+  border:0;
+  padding:14px 24px;
+  border-radius:999px;
+  font-weight:800;
+  cursor:pointer;
+  transition: transform .12s ease, filter .12s ease, background .12s ease;
+  user-select:none;
+}
+
+.btn:active{ transform: scale(.98); }
+
+.btn-yes{
+  background:var(--yes);
+  color:white;
+  box-shadow: 0 12px 28px #d9042950;
+}
+
+.btn-yes:hover{ background:var(--yes2); }
+
+.btn-no{
+  background:var(--no);
+  color:#111;
+  position:absolute;
+  left:50%;
+  top:18px;
+  transform: translateX(90px);
+}
+
+.result{
+  margin-top:16px;
+  display:grid;
+  place-items:center;
+}
+
+.result img{
+  width:min(420px, 85%);
+  border-radius:18px;
+  border:1px solid #ffffffcc;
+}
+
+.hidden{ display:none; }
+/* --- Hype Animations --- */
+@keyframes wobble {
+  0% { transform: translateX(0) rotate(0deg); }
+  15% { transform: translateX(-6px) rotate(-2deg); }
+  30% { transform: translateX(6px) rotate(2deg); }
+  45% { transform: translateX(-5px) rotate(-1.5deg); }
+  60% { transform: translateX(5px) rotate(1.5deg); }
+  75% { transform: translateX(-3px) rotate(-1deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
+@keyframes pulseBig {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.08); }
+  70% { transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+
+.oppa {
+  animation: wobble 0.65s ease-in-out infinite;
+  letter-spacing: 0.5px;
+}
+
+.yaay {
+  animation: pulseBig 0.8s ease-in-out infinite;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+
